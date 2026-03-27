@@ -105,7 +105,7 @@ class TaskController extends Controller
 
              $request->validate([
                 'title' => 'required|max:255',
-                'description' => 'reqiured',
+                'description' => 'required',
                 'status' => 'in:pending,in-progress,completed',
                 'due_date' => 'required|date'
             ]);
@@ -122,6 +122,7 @@ class TaskController extends Controller
 
             return response()->json([
                 'success' => true,
+                'message' => "Task Updated Successfully",
                 'task' => $task
             ],200);
 
